@@ -51,8 +51,7 @@ const SocialMedia = ({
                 href={item.href}
                 className={cn(
                   "p-2 border border-border rounded-full hover:border-muted-foreground hover:text-secondary"
-                )}
-              >
+                )}>
                 {item.icon}
               </Link>
             </TooltipTrigger>
@@ -60,8 +59,7 @@ const SocialMedia = ({
               className={cn(
                 "bg-secondary text-muted-foreground font-semibold",
                 tooltipClassNampe
-              )}
-            >
+              )}>
               {item.title}
             </TooltipContent>
           </Tooltip>

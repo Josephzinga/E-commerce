@@ -1,0 +1,42 @@
+"use client";
+
+import { Product } from "@/sanity.types";
+import { Button } from "./ui/button";
+import { cn } from "@/lib/utils";
+import QuantityButton from "./QuantityButton";
+import PriceFormatter from "./PriceFormatter";
+
+interface Props {
+  className?: string;
+  product: Product;
+}
+const AddToCartButton = ({ product, className }: Props) => {
+  const itemCount = 0;
+  return (
+    <div>
+      {itemCount ? (
+        <div className="w-full text-sm">
+          <div className="flex items-center justify-between">
+            <span className="text-sm text-muted-foreground">Quantity</span>
+            <QuantityButton product={product} />
+          </div>
+          <div className="flex items-center justify-between border-t pt-1">
+            <span className="text-sm font-semibold">Subtotal</span>
+            <PriceFormatter
+              amount={product?.price ? product?.price * itemCount : 0}
+            />
+          </div>
+        </div>
+      ) : (
+        <Button
+          className={cn(
+            "w-full bg-transparent text-muted-foreground shadow-none border border-border font-semibold tracking-wide hover:text-white hoverEffect font-family-roboto text-sm"
+          )}>
+          Add to cart
+        </Button>
+      )}
+    </div>
+  );
+};
+
+export default AddToCartButton;

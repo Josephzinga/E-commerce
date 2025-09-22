@@ -1,0 +1,29 @@
+import { productType } from "@/constants/indext";
+import { Repeat } from "lucide-react";
+
+interface Props {
+  selectedTab: string;
+  onTabSelect: (tab: string) => void;
+}
+
+const HomeTabbar = ({ selectedTab, onTabSelect }: Props) => {
+  return (
+    <div className="flex items-center gap-1.5 text-sm font-semibold">
+      <div className="flex items-center gap-1.5">
+        {productType?.map((item) => (
+          <button
+            key={item?.title}
+            onClick={() => onTabSelect(item?.title)}
+            className={`border border-border px-4 my-1.5 md:px-6 md:py-1.5 rounded-full hover:text-secondary hover:bg-muted-foreground hoverEffect ${selectedTab === item?.title && "bg-muted-foreground text-secondary"}`}>
+            {item?.title}
+          </button>
+        ))}
+      </div>
+      <button className="border border-border p-2 rounded-full hover:text-secondary hover:bg-muted-foreground hoverEffect">
+        <Repeat className="w-5 h-5" />
+      </button>
+    </div>
+  );
+};
+
+export default HomeTabbar;

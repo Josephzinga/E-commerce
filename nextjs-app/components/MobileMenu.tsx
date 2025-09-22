@@ -8,8 +8,10 @@ const MobileMenu = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   return (
     <>
-      <Button onClick={() => setIsSidebarOpen(!isSidebarOpen)}>
-        <AlignLeft className="hover:text-muted-foreground hoverEffect md:hidden" />
+      <Button
+        className="hover:text-muted-foreground hoverEffect md:hidden"
+        onClick={() => setIsSidebarOpen(!isSidebarOpen)}>
+        <AlignLeft />
       </Button>
       <div className="md:hidden">
         <Sidebar

@@ -11,10 +11,9 @@ const Logo = ({ children, className }: Props) => {
     <Link href="/">
       <h2
         className={cn(
-          "text-2xl text-muted-foreground font-black tracking-wider uppercase",
+          "text-2xl text-muted-foregroun font-black tracking-wider uppercase",
           className
-        )}
-      >
+        )}>
         {children}
       </h2>
     </Link>

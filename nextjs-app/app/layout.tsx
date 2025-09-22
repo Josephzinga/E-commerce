@@ -6,10 +6,23 @@ import Footer from "@/components/Footer";
 import { ClerkProvider } from "@clerk/nextjs";
 
 import localFont from "next/font/local";
+import { ThemeProvider } from "next-themes";
 
 const raleway = localFont({
   src: "./fonts/font-latin.woff2",
   variable: "--font-raleway",
+  weight: "100 900",
+});
+
+const roboto = localFont({
+  src: "./fonts/roboto-normal.woff2",
+  variable: "--font-roboto",
+  weight: "100 900",
+});
+
+const lato = localFont({
+  src: "./fonts/lato-normal.woff2",
+  variable: "--font-lato",
   weight: "100 900",
 });
 
@@ -20,16 +33,18 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <ClerkProvider>
       <html lang="en">
-        <body className={`${raleway.variable} antialiased`}>
-          <Header />
-          {children}
-          <Footer />
+        <body
+          className={`${raleway.variable} ${lato.variable} ${roboto.variable} antialiased`}
+        >
+          <ThemeProvider attribute="class" defaultTheme="light">
+            <Header />
+            {children}
+            <Footer />
+          </ThemeProvider>
         </body>
       </html>
     </ClerkProvider>

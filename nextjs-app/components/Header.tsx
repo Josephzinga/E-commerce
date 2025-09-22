@@ -12,9 +12,7 @@ import Image from "next/image";
 
 const Header = async () => {
   const user = await currentUser();
-  console.log("user", user);
-  console.log(user);
-  console.log(user?.imageUrl);
+
   return (
     <header className="bg-sidebar-primary-foreground border-b border-b-border py-5">
       <Container className="flex items-center justify-between gap-7 text-shadow-sidebar-foreground">

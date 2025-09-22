@@ -1,0 +1,143 @@
+{
+  "editor.tokenColorCustomizations": {
+    "textMateRules": [
+      {
+        "name": "italic font",
+        "scope": [
+          "comment",
+          "keyword",
+          "storage",
+          "keyword.control",
+          "keyword.control.from",
+          "keyword.control.flow",
+          "keyword.operator.new",
+          "keyword.control.import",
+          "keyword.control.export",
+          "keyword.control.default",
+          "keyword.control.trycatch",
+          "keyword.control.conditional",
+          "storage.type",
+          "storage.type.class",
+          "storage.modifier.tsx",
+          "storage.type.function",
+          "storage.modifier.async",
+          "variable.language",
+          "variable.language.this",
+          "variable.language.super",
+          "meta.class",
+          "meta.var.expr",
+          "constant.language.null",
+          "support.type.primitive",
+          "entity.name.method.js",
+          "entity.other.attribute-name",
+          "punctuation.definition.comment",
+          "text.html.basic entity.other.attribute-name",
+          "tag.decorator.js entity.name.tag.js",
+          "tag.decorator.js punctuation.definition.tag.js",
+          "source.js constant.other.object.key.js string.unquoted.label.js"
+        ],
+        "settings": {
+          "fontStyle": "italic bold strikethrough"
+        }
+      }
+    ]
+  },
+
+  "workbench.colorCustomizations": {
+    "tab.activeBackground": "#161944c5",
+    "activityBar.background": "#161944c5",
+    "sideBar.background": "#08142c",
+    "tab.activeBorder": "#cd935e"
+  },
+
+  "notebook.defaultFormatter": "esbenp.prettier-vscode",
+
+  "liveServer.settings.wait": 500,
+  "liverServer.settings.fullReload": true,
+
+  "notebook.formatOnSave": true,
+  "notebook.formatOnSave.enabled": false,
+  "javascript.validate.enable": false,
+
+  "liveServer.settings.ignoreFiles": [
+    ".vscode/**",
+    "**/*.scss",
+    "**/*.sass",
+    "**/*.ts"
+  ],
+
+  "liveServer.settings.CustomBrowser": "chrome",
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+
+  "editor.formatOnSave": true,
+  "editor.wordWrap": "on",
+
+  "workbench.editorAssociations": {
+    "*.copilotmd": "vscode.markdown.preview.editor",
+    "*.zip": "default",
+    "*.ttf": "default",
+    "*.woff2": "default"
+  },
+
+  "emmet.includeLanguages": {
+    "javascript": "javascriptreact"
+  },
+
+  "workbench.iconTheme": "material-icon-theme",
+  "workbench.productIconTheme": "fluent-icons",
+  "gitlens.currentLine.enabled": true,
+  "gitlens.changes.toggleMode": "window",
+  "workbench.colorTheme": "One Dark Pro Mix",
+
+  "files.associations": {
+    "*.js": "javascriptreact",
+    "*.jsx": "javascriptreact",
+    "*.ts": "typescriptreact",
+    "*.tsx": "typescriptreact",
+    "*.sass": "scss"
+  },
+
+  "tailwindCSS.includeLanguages": {
+    "javascript": "javascript",
+    "javascriptreact": "javascript",
+    "html": "html"
+  },
+
+  "diffEditor.ignoreTrimWhitespace": true,
+  "diffEditor.renderSideBySide": false,
+  "github.copilot.nextEditSuggestions.enabled": false,
+  "workbench.editor.enablePreview": false,
+
+  "tailwindCSS.experimental.classRegex": [
+    ["clsx\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"]
+  ],
+
+  "typescript.updateImportsOnFileMove.enabled": "always",
+
+  "gitlens.ai.model": "gitkraken",
+  "gitlens.ai.gitkraken.model": "gemini:gemini-2.0-flash",
+  "workbench.settings.useSplitJSON": true,
+  "explorer.confirmDelete": true,
+  "containers.containerClient": "com.microsoft.visualstudio.containers.docker",
+  "containers.orchestratorClient": "com.microsoft.visualstudio.orchestrators.dockercompose",
+  "quokka.automaticRestart": true,
+  "github.copilot.enable": {
+    "*": false,
+    "plaintext": false,
+    "markdown": false,
+    "scminput": false,
+    "typescriptreact": false
+  },
+  "files.autoSaveWorkspaceFilesOnly": true,
+  "files.autoSaveWhenNoErrors": true,
+  "editor.codeActions.triggerOnFocusChange": true,
+  "notebook.codeActionsOnSave": {
+    "source.fixAll.eslint": true
+  },
+  "editor.defaultColorDecorators": "always",
+  "editor.foldingImportsByDefault": true,
+  "terminal.integrated.tabs.defaultColor": "terminal.ansiBlue",
+  "workbench.preferredDarkColorTheme": "One Dark Pro Darker",
+  "editor.renderWhitespace": "none",
+  "markdown.extension.theming.decoration.renderStrikethrough": false
+}

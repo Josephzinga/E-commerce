@@ -7,3 +7,11 @@ export const headerData = [
   { title: "Featured", href: "/featured" },
   { title: "Gift", href: "/gift" },
 ];
+
+export const productType = [
+  { title: "Tshirt", value: "tshirt" },
+  { title: "Jacket", value: "jacket" },
+  { title: "Pants", value: "pants" },
+  { title: "Hoobie", value: "hoobie" },
+  { title: "Short", value: "tshirt" },
+];
