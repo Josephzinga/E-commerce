@@ -9,14 +9,17 @@ interface Props {
 
 const PriceView = ({ price, discount, className }: Props) => {
   return (
-
-      <div className="flex items-center gap-5">
-        <PriceFormatter amount={price} className={className} />
-        {price && discount && (
-          <PriceFormatter amount={price + (discount * price) / 100} className={cn("line-through font-medium font-family-roboto text-zinc-500")} />
-        )}
-      </div>
-
+    <div className="flex items-center gap-2">
+      <PriceFormatter amount={price} className={className} />
+      {price && discount && (
+        <PriceFormatter
+          amount={price + (discount * price) / 100}
+          className={cn(
+            "line-through font-medium font-family-roboto text-zinc-500"
+          )}
+        />
+      )}
+    </div>
   );
 };
 

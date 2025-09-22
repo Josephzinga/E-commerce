@@ -14,7 +14,7 @@ const Header = async () => {
   const user = await currentUser();
 
   return (
-    <header className="bg-sidebar-primary-foreground border-b border-b-border py-5">
+    <header className="sticky top-0 z-50 border-b bg-white border-b-border py-5 backdrop-blur-xl backdrop-brightness-40">
       <Container className="flex items-center justify-between gap-7 text-shadow-sidebar-foreground">
         <HeaderMenu />
         <div className="w-auto md:w-1/2 flex items-center justify-center gap-2.5">

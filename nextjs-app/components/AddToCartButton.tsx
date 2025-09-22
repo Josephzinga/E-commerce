@@ -3,7 +3,7 @@
 import { Product } from "@/sanity.types";
 import { Button } from "./ui/button";
 import { cn } from "@/lib/utils";
-import QuantityButton from "./QuantityButton";
+import QuantityButtons from "./QuantityButton";
 import PriceFormatter from "./PriceFormatter";
 
 interface Props {
@@ -11,14 +11,14 @@ interface Props {
   product: Product;
 }
 const AddToCartButton = ({ product, className }: Props) => {
-  const itemCount = 0;
+  const itemCount = 3;
   return (
     <div>
       {itemCount ? (
         <div className="w-full text-sm">
           <div className="flex items-center justify-between">
             <span className="text-sm text-muted-foreground">Quantity</span>
-            <QuantityButton product={product} />
+            <QuantityButtons product={product} />
           </div>
           <div className="flex items-center justify-between border-t pt-1">
             <span className="text-sm font-semibold">Subtotal</span>

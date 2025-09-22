@@ -1,13 +1,8 @@
 "use client";
 
-import { motion } from "motion/react";
-import { Loader2 } from "lucide-react";
-import { Skeleton } from "./ui/skeleton";
-import { Product } from "@/sanity.types";
-
 const ProductLoading = () => {
   return (
-    <div className="group text-sm rounded-lg overflow-hidden shadow-md">
+    <div className="group text-sm rounded-lg overflow-hidden shadow-md w-69">
       <div className="w-full h-72 bg-gradient-to-tl from-zinc-300 via-gray-300 to-zinc-300 animate-pulse" />
       <div className="py-3 px-2 flex flex-col gap-1.5 bg-zinc-50 border border-t-0 rounded-tl-none rounded-tr-none">
         <div className="h-4 w-32 bg-gray-300 animate-pulse rounded-md" />

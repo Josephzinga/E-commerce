@@ -7,15 +7,15 @@ interface Props {
   product: Product;
   className?: string;
 }
-const QuantityButton = ({ product, className }: Props) => {
+const QuantityButtons = ({ product, className }: Props) => {
   const itemCount = 4;
   return (
-    <div className={cn("flex items-center gap-1 text-base", className)}>
+    <div className={cn("flex items-center gap-1 text-base pb-1", className)}>
       <Button variant="outline" size="icon" className="w-6 h-6">
         <Minus />
       </Button>
       <span className="font-semibold w-8 text-center text-muted-foreground">
-        {itemCount}{" "}
+        {itemCount}
       </span>
       <Button variant="outline" size="icon" className="w-6 h-6">
         <Plus />
@@ -24,4 +24,4 @@ const QuantityButton = ({ product, className }: Props) => {
   );
 };
 
-export default QuantityButton;
+export default QuantityButtons;

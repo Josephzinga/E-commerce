@@ -1,5 +1,5 @@
 {
-  "schema": "../sanity-studio/.schema.json",
+  "schema": "../sanity-studio/schema.json",
   "output": "./sanity.types.ts",
   "generate": "../sanity-studio/schemaTypes"
 }

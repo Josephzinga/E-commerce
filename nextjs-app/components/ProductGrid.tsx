@@ -54,9 +54,7 @@ const ProductGrid = () => {
           {Array(prevProducts || 4)
             .fill(null)
             .map((_, i) => (
-              <div key={i}>
-                <ProductLoading key={i} />
-              </div>
+              <ProductLoading key={i} />
             ))}
         </div>
       ) : (
@@ -69,8 +67,7 @@ const ProductGrid = () => {
                     layout
                     initial={{ opacity: 0.2 }}
                     animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                  >
+                    exit={{ opacity: 0 }}>
                     <ProductCard product={product} />
                   </motion.div>
                 </AnimatePresence>

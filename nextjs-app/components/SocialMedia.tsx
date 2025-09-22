@@ -50,7 +50,8 @@ const SocialMedia = ({
               <Link
                 href={item.href}
                 className={cn(
-                  "p-2 border border-border rounded-full hover:border-muted-foreground hover:text-secondary"
+                  "p-2 border border-border rounded-full hover:border-muted-foreground hover:text-secondary",
+                  iconClassName
                 )}>
                 {item.icon}
               </Link>
