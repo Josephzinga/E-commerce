@@ -11,9 +11,9 @@ interface Props {
   product: Product;
 }
 const AddToCartButton = ({ product, className }: Props) => {
-  const itemCount = 3;
+  const itemCount = 0;
   return (
-    <div>
+    <div className="w-full">
       {itemCount ? (
         <div className="w-full text-sm">
           <div className="flex items-center justify-between">
@@ -30,7 +30,8 @@ const AddToCartButton = ({ product, className }: Props) => {
       ) : (
         <Button
           className={cn(
-            "w-full bg-transparent text-muted-foreground shadow-none border border-border font-semibold tracking-wide hover:text-white hoverEffect font-family-roboto text-sm"
+            "w-full bg-transparent text-muted-foreground shadow-none border border-border font-semibold tracking-wide hover:text-white hoverEffect font-family-roboto text-sm",
+            className
           )}>
           Add to cart
         </Button>

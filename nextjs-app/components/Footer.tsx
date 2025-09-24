@@ -5,10 +5,11 @@ import Logo from "./Logo";
 import SocialMedia from "./SocialMedia";
 import { Input } from "./ui/input";
 import Link from "next/link";
+import getSeverSideProps from "./GetSeverSideProps";
 
 const Footer = () => {
   return (
-    <footer className="bg-white border-t border-t-border">
+    <footer className="bg-white border-t border-t-border font-family-roboto">
       <Container className="flex flex-col mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <FooterTop />
         <div className="py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
