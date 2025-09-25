@@ -18,18 +18,18 @@ const Sidebar: FC<SidebarProps> = ({ isOpen, onClose }) => {
   const sidebarRef = useOutSideClick<HTMLDivElement>(onClose);
   return (
     <div
-      className={`fixed inset-y-0 left-0 z-50 bg-muted-foreground/35  shadow-xl hoverEffect w-full ${
-        isOpen ? "translate-x-0" : "-translate-x-full"
+      className={`fixed -top-2.5 -left-2.5 z-50 bg-muted-foreground/35 shadow-xl hoverEffect w-[100vh] h-[100vh] ${
+        isOpen ? "translate-x-0" : "-translate-x-full "
       }`}>
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.4, delay: 0.3 }}
         ref={sidebarRef}
-        className="min-w-72 max-w-96 bg-secondary-foreground text-popover/90 h-full p-10 border-r border-r-card gap-6 ">
+        className="min-w-65 max-w-80 bg-secondary-foreground text-popover/90 p-10 border-r border-r-gray-200 gap-6 h-[100vh] w-2/3 ">
         <div className="flex items-center justify-between mb-5">
           <button onClick={onClose}>
-            <Logo className="text-secondary  ">Tulos</Logo>
+            <Logo className="text-secondary">Tulos</Logo>
           </button>
           <Button
             className="hover:text-chart-1 hoverEffect bg-accent-foreground"

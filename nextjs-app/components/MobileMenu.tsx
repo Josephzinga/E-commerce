@@ -13,7 +13,7 @@ const MobileMenu = () => {
         onClick={() => setIsSidebarOpen(!isSidebarOpen)}>
         <AlignLeft />
       </Button>
-      <div className="md:hidden">
+      <div className="md:hidden ">
         <Sidebar
           isOpen={isSidebarOpen}
           onClose={() => setIsSidebarOpen(false)}
