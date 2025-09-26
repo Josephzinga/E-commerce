@@ -40,13 +40,11 @@ export default function RootLayout({
       <html lang="en">
         <body
           className={`${raleway.variable} ${lato.variable} ${roboto.variable} antialiased`}>
-          <ThemeProvider attribute="class" defaultTheme="light">
-            <AnimateHeaderScroll>
-              <Header />
-            </AnimateHeaderScroll>
-            {children}
-            <Footer />
-          </ThemeProvider>
+          <AnimateHeaderScroll>
+            <Header />
+          </AnimateHeaderScroll>
+          {children}
+          <Footer />
         </body>
       </html>
     </ClerkProvider>

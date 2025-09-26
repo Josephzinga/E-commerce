@@ -12,7 +12,12 @@ import { ListOrdered } from "lucide-react";
 import { roboto } from "@/app/layout";
 
 const Header = async () => {
-  const user = await currentUser();
+  let user;
+  try {
+    user = await currentUser();
+  } catch (error) {
+    console.error("Error fetching user: ", error);
+  }
 
   return (
     <header
