@@ -7,16 +7,10 @@ import { useEffect, useState } from "react";
 import AddToCartButton from "./AddToCartButton";
 
 const ProductCard = ({ product }: { product: Product }) => {
-  const [width, setWidth] = useState(0);
-  useEffect(() => {
-    setWidth(window.innerWidth);
-  }, []);
-
   return (
-    <div className="group text-sm rounded-lg overflow-hidden shadow-md">
-      <div className="bg-gradient-to-r from-zinc-200 via-zinc-300 to-zinc-200 overflow-hidden relative">
+    <div className="group text-sm rounded-lg overflow-hidden shadow-md w-full">
+      <div className="bg-gradient-to-r from-zinc-200 via-zinc-300 to-zinc-200 overflow-hidden relative w-full">
         {product?.images && (
-          //c'est link indique d'aller chercher le produit correspondate dans la page unique de chaque produit
           <Link
             href={{
               pathname: `/product/${product?.slug?.current}`,
@@ -27,7 +21,7 @@ const ProductCard = ({ product }: { product: Product }) => {
               width={500}
               height={500}
               priority
-              className={`w-full h-72 object-contain overflow-hidden hoverEffect ${product?.stock === 0 ? "opacity-80" : "group-hover:scale-105"}`}
+              className={`w-full h-62 md:h-72 max-h-72  object-contain overflow-hidden hoverEffect ${product?.stock === 0 ? "opacity-80" : "group-hover:scale-105"}`}
             />
           </Link>
         )}
@@ -39,8 +33,8 @@ const ProductCard = ({ product }: { product: Product }) => {
           </div>
         )}
       </div>
-      <div className="py-3 px-2 flex flex-col gap-1.5 bg-zinc-50 border border-t-0 rounded-tl-none rounded-tr-none">
-        <h2 className="font-semibold line-clamp-1">{product?.name} </h2>
+      <div className="py-1 sm:py-2 lg:py-3 px-2 flex flex-col gap-[3px] sm:gap-1.5 bg-zinc-50 border border-t-0 rounded-tl-none rounded-tr-none ">
+        <h2 className="font-semibold truncate">{product?.name} </h2>
         <p className="min-h-[40px] line-clamp-2 font-family-lato">
           {product?.intro}
         </p>

@@ -18,17 +18,17 @@ const Header = async () => {
   } catch (error) {
     console.error("Error fetching user: ", error);
   }
-
+  console.log(user);
   return (
     <header
       className={`h-full w-full flex items-center justify-between ${roboto.className}`}>
-      <Container className="flex items-center justify-between gap-7 text-shadow-sidebar-foreground w-full">
+      <Container className="flex items-center justify-between gap-4 sm:gap-7 text-shadow-sidebar-foreground w-full">
         <HeaderMenu />
         <div className="w-auto md:w-1/2 flex items-center justify-center gap-2.5">
           <MobileMenu />
           <Logo>tulos</Logo>
         </div>
-        <div className="w-auto md:w-1/3  flex items-center justify-end gap-5">
+        <div className="w-auto md:w-1/3  flex items-center justify-end gap-2  sm:gap-4 ">
           <SearchBar />
           <CartIcon />
 
@@ -45,7 +45,7 @@ const Header = async () => {
             {!user && (
               <SignInButton mode="modal">
                 <button className="text-sm font-semibold hover:text-muted-foreground">
-                  Logig
+                  Se connecter
                 </button>
               </SignInButton>
             )}

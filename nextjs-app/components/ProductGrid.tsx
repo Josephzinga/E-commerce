@@ -9,11 +9,11 @@ import { Product } from "@/sanity.types";
 import ProductCard from "./ProductCard";
 import NoProductAvailable from "./NoProductAvailable";
 import { motion, AnimatePresence } from "motion/react";
-import { Loader2 } from "lucide-react";
+
 import ProductLoading from "./ProductLoading";
 
 const ProductGrid = () => {
-  const [selectedTab, setSelectedTap] = useState(productType[0]?.title || "");
+  const [selectedTab, setSelectedTap] = useState(productType[0]?.value || "");
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(false);
   const query = `*[_type == "product" && variant == $variant] | order(name asc)`;
@@ -21,9 +21,9 @@ const ProductGrid = () => {
   const params = useMemo(() => {
     return { variant: selectedTab.toLocaleLowerCase() };
   }, [selectedTab]);
-
+  console.log(selectedTab);
   const prevProducts = useMemo(() => products?.length ?? 0, [products.length]);
-  console.log(Array(prevProducts));
+
   const minDelay = 1100;
 
   useEffect(() => {
@@ -47,10 +47,10 @@ const ProductGrid = () => {
   }, [query, params]);
 
   return (
-    <div className="mt-10 flex flex-col items-center mx-auto">
+    <div className="mt-10 flex flex-col items-center mx-3 md:mx-6 w-full">
       <HomeTabbar selectedTab={selectedTab} onTabSelect={setSelectedTap} />
       {loading ? (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 mt-10 w-full">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4  mt-10 w-full">
           {Array(prevProducts || 4)
             .fill(null)
             .map((_, i) => (
@@ -60,7 +60,7 @@ const ProductGrid = () => {
       ) : (
         <>
           {products?.length ? (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 mt-10 w-full">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-6 md:gap-8 mt-10 w-[20rem]  2xs:w-[24rem] xs:w-[28rem] sm:w-[32rem] md:w-full ">
               {products?.map((product: Product) => (
                 <AnimatePresence key={product._id}>
                   <motion.div

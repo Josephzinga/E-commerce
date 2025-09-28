@@ -7,28 +7,28 @@ interface Props {
 }
 const data: Props[] = [
   {
-    title: "Visit Us",
+    title: "Nous visité",
     subtitle: "Bamako, Mali",
     icon: (
       <MapPin className="text-gray-600 group-hover:text-muted-foreground transition-colors duration-100" />
     ),
   },
   {
-    title: "Call Us",
+    title: "Nous contacter",
     subtitle: "+223 95 24 81 06",
     icon: (
       <Phone className="text-gray-600 group-hover:text-muted-foreground transition-colors duration-100" />
     ),
   },
   {
-    title: "Working Hours",
+    title: "Heure de travaille",
     subtitle: "Mon - Sat: 10:00 AM - 7:00 PM",
     icon: (
       <MapPin className="text-gray-600 group-hover:text-muted-foreground transition-colors duration-100" />
     ),
   },
   {
-    title: "Email Us",
+    title: "Nous envoyer un Email",
     subtitle: "futizingajoseph@gmail.com",
     icon: (
       <MapPin className="text-gray-600 group-hover:text-muted-foreground transition-colors duration-100" />
@@ -38,7 +38,7 @@ const data: Props[] = [
 
 const FooterTop = () => {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8 border-b border-border ">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 border-b border-border ">
       {data.map((item, index) => (
         <ContactItem
           key={index}

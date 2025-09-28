@@ -7,7 +7,7 @@ interface Props {
 
 const Title = ({ children, className }: Props) => {
   return (
-    <h2 className={cn("text-2xl font-semibold", className)}>{children}</h2>
+    <h1 className={cn("text-2xl font-semibold", className)}>{children}</h1>
   );
 };
 

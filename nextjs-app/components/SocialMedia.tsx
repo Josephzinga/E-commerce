@@ -43,7 +43,8 @@ const SocialMedia = ({
 }: SocialMediaProps) => {
   return (
     <TooltipProvider>
-      <div className={cn("flex items-center gap-3.5 ", className)}>
+      <div
+        className={cn("flex items-center justify-center gap-3.5 ", className)}>
         {socialLink?.map((item) => (
           <Tooltip key={item.title}>
             <TooltipTrigger asChild>

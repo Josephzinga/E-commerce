@@ -6,6 +6,18 @@
 @theme {
   --font-family-lato: var(--font-lato);
   --font-family-roboto: var(--font-roboto);
+
+  --breakpoint-2xs: 25rem;
+  --breakpoint-xs: 30rem;
+}
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 @theme inline {

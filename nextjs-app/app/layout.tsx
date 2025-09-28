@@ -37,7 +37,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <ClerkProvider>
-      <html lang="en">
+      <html lang="fr">
         <body
           className={`${raleway.variable} ${lato.variable} ${roboto.variable} antialiased`}>
           <AnimateHeaderScroll>

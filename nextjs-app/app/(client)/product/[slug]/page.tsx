@@ -24,7 +24,7 @@ const SingleProductPage = async ({
     return notFound();
   }
   return (
-    <Container className="py-10 flex flex-col md:flex-row md:items-start gap-10">
+    <Container className="mt-[5rem] py-10 flex flex-col md:flex-row md:items-start gap-10">
       {product?.images && <ImageView images={product?.images} />}
       <div className="w-full h-full md:h-1/2 flex flex-col gap-5">
         <div className="w-full h-full">
