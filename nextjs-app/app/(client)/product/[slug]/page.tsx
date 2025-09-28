@@ -3,6 +3,7 @@ import Container from "@/components/Container";
 import ImageView from "@/components/ImageView";
 import PriceView from "@/components/PriceView";
 import ProductCharacteristics from "@/components/ProductCharacteristics";
+import generateMetadataFromLib from "@/lib/generateMetadata";
 import { getProductBySlug } from "@/sanity/helpers/queries";
 import {
   BoxIcon,
@@ -12,6 +13,14 @@ import {
   Share,
 } from "lucide-react";
 import { notFound } from "next/navigation";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: { slug: string };
+}) {
+  return generateMetadataFromLib({ params });
+}
 
 const SingleProductPage = async ({
   params,

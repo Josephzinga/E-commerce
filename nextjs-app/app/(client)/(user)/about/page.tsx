@@ -1,8 +1,20 @@
 import Container from "@/components/Container";
 import { CheckCircle, Truck, Shirt, Users, Cog } from "lucide-react";
 import { Section } from "@/components/Section";
+import { Metadata } from "next";
 
-const AboutPage = () => {
+export const metadata: Metadata = {
+  title: "À propos - Tulos",
+  description: "Decouvrez notre histoire, notre mission et notre équipe",
+  keywords: "à propos, équipe, histoire, valeurs, mission",
+  openGraph: {
+    title: "À propos de Tulos",
+    description: "Apprenez-en plus sur notre entreprise et nos valuers",
+    type: "website",
+  },
+};
+
+export const AboutPage = () => {
   return (
     <Container className="mt-[5rem] max-w-4xl px-3 l flex flex-col ">
       <h1 className="text-4xl md:text-5xl font-extrabold">

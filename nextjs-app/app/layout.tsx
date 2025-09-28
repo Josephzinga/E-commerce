@@ -28,8 +28,12 @@ const lato = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Tulos Ecommerce app for shoppers",
-  description: "An Ecommerce app for education ",
+  title: {
+    default: "Tulos vente produits de qualité à bamako",
+    template: "%s | Tulos",
+  },
+  keywords: "boutique, ecommerce, produits, qualité , bamako",
+  description: "Votre boutique en ligne de confiance ",
 };
 
 export default function RootLayout({

@@ -16,11 +16,11 @@
   ],
   "dependencies": {
     "@sanity/icons": "^3.7.4",
-    "@sanity/vision": "^4.9.0",
+    "@sanity/vision": "^4.10.1",
     "groq": "^3.88.1-typegen-experimental.0",
     "react": "^19.1",
     "react-dom": "^19.1",
-    "sanity": "^4.9.0",
+    "sanity": "^4.10.1",
     "styled-components": "^6.1.18"
   },
   "devDependencies": {

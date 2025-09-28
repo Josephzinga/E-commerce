@@ -7,7 +7,27 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { faqsData } from "@/constants/indext";
+import { Metadata } from "next";
 import React from "react";
+
+export const metadata: Metadata = {
+  title: "FAQ - Questions fréquentes - Tulos",
+  description: "Réponses à vos questions les plus courantes",
+  openGraph: {
+    title: "FAQ - Questions fréquentes - Tulos",
+    description: "Réponses à vos questions les plus courantes",
+    type: "website",
+    url: "http://localhost:3000/faqs",
+  },
+  twitter: {
+    card: "summary",
+    title: "FAQ - Questions fréquentes - Tulos",
+    description: "Réponses à vos questions les plus courantes",
+  },
+  alternates: {
+    canonical: "http://localhost:3000/faqs",
+  },
+};
 
 const FaqsPage = () => {
   return (

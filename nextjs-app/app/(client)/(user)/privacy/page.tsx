@@ -1,8 +1,14 @@
 import Container from "@/components/Container";
 import { Section } from "@/components/Section";
 import { BarChart, Database, Lock, Newspaper } from "lucide-react";
+import { Metadata } from "next";
 
 import React from "react";
+
+export const metadata: Metadata = {
+  title: "Confidentialité - VotreBoutique",
+  description: "Protection de vos données personnelles",
+};
 
 const PrivacyPage = () => {
   return (

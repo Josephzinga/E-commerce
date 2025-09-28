@@ -18,7 +18,7 @@ const Header = async () => {
   } catch (error) {
     console.error("Error fetching user: ", error);
   }
-  console.log(user);
+
   return (
     <header
       className={`h-full w-full flex items-center justify-between ${roboto.className}`}>

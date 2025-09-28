@@ -8,6 +8,18 @@ import {
   ShieldCheck,
   Truck,
 } from "lucide-react";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Conditions générales de vente",
+  description: "Consultez nos conditions générales de vente et d'utilisation",
+  robots: "index, follow", // Important pour la transparence
+  openGraph: {
+    type: "website",
+    title: "Conditions générales - Tulos",
+    description: "Document légal régissant l'utilisation de nos services",
+  },
+};
 
 const TermsPage = () => {
   return (

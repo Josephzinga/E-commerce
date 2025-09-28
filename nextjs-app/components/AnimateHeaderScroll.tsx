@@ -135,7 +135,6 @@ const AnimateHeaderScroll = ({ children }: AnimateHeaderScrollProps) => {
     };
   }, []);
 
-  console.log("showHeader", showHeader);
   return (
     <div
       ref={headerRef}
