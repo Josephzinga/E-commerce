@@ -120,7 +120,9 @@ const SearchBar = () => {
                     <Link
                       className="h-20 w-20 md:h-24 md:w-24 flex-shrink-0 border border-gray-600 rounded-md overflow-hidden group"
                       onClick={() => setShowSearch(false)}
-                      href={{ pathname: `/product/${product?.slug?.current}` }}>
+                      href={{
+                        pathname: `/product/${product?.slug?.current}`,
+                      }}>
                       {product?.images && (
                         <Image
                           width={200}

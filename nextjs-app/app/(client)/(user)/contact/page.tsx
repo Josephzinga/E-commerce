@@ -26,7 +26,7 @@ const ContactPage = () => {
         répondre rapidement.
       </p>
 
-      <form className="space-y-4 w-full max-w-3xl text-lg">
+      <form className="space-y-4 w-full max-w-xl lg:max-w-3xl text-lg md:text-lg">
         <div className="space-y-1.5">
           <Label htmlFor="name">Nom</Label>
           <Input

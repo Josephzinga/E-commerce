@@ -5,13 +5,17 @@ import { Button } from "./ui/button";
 import { cn } from "@/lib/utils";
 import QuantityButtons from "./QuantityButton";
 import PriceFormatter from "./PriceFormatter";
+import useCardStore from "@/store";
+import toast from "react-hot-toast";
 
 interface Props {
   className?: string;
   product: Product;
 }
 const AddToCartButton = ({ product, className }: Props) => {
-  const itemCount = 0;
+  const { addItem, getItemCount } = useCardStore();
+  const itemCount = getItemCount(product?._id);
+  const isOutOfStock = product?.stock == 0;
   return (
     <div className="w-full">
       {itemCount ? (
@@ -29,6 +33,12 @@ const AddToCartButton = ({ product, className }: Props) => {
         </div>
       ) : (
         <Button
+          onClick={() => {
+            addItem(product);
+            toast.success(
+              `${product?.name?.substring(0, 12)}... ajouter avec succés`
+            );
+          }}
           className={cn(
             "w-full bg-transparent text-muted-foreground shadow-none border border-border font-semibold tracking-wide hover:text-white hoverEffect font-family-roboto text-sm",
             className

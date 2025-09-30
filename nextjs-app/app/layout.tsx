@@ -8,6 +8,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 import localFont from "next/font/local";
 import { ThemeProvider } from "next-themes";
 import AnimateHeaderScroll from "@/components/AnimateHeaderScroll";
+import { Toaster } from "react-hot-toast";
 
 const raleway = localFont({
   src: "./fonts/font-latin.woff2",
@@ -49,6 +50,15 @@ export default function RootLayout({
           </AnimateHeaderScroll>
           {children}
           <Footer />
+          <Toaster
+            position="bottom-right"
+            toastOptions={{
+              style: {
+                background: "#000000",
+                color: "#ffffffff",
+              },
+            }}
+          />
         </body>
       </html>
     </ClerkProvider>
