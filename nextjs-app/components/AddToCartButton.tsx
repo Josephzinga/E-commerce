@@ -17,7 +17,7 @@ const AddToCartButton = ({ product, className }: Props) => {
   const itemCount = getItemCount(product?._id);
   const isOutOfStock = product?.stock == 0;
   return (
-    <div className="w-full">
+    <div className="w-full h-12 flex items-end ">
       {itemCount ? (
         <div className="w-full text-sm">
           <div className="flex items-center justify-between">
@@ -36,7 +36,7 @@ const AddToCartButton = ({ product, className }: Props) => {
           onClick={() => {
             addItem(product);
             toast.success(
-              `${product?.name?.substring(0, 12)}... ajouter avec succés`
+              `${product?.name?.substring(0, 15)}... ajouter avec succés`
             );
           }}
           className={cn(

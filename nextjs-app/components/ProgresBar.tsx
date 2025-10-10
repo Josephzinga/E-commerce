@@ -1,12 +1,13 @@
 "use client";
-interface Loading {
+
+/*class LoadingManager {
   progress: number;
-  loadingBar: React.ReactHTMLElement<HTMLDivElement>;
-}
-class LoadingManager<Loading> {
+  loadingBar: HTMLElement | null;
+  interval: NodeJS.Timeout | null = null;
   constructor() {
     this.progress = 0;
     this.loadingBar = document.getElementById("loading-bar");
+    console.log(this.loadingBar);
     this.initialize();
   }
 
@@ -16,8 +17,9 @@ class LoadingManager<Loading> {
   }
 
   setupLinkInterception() {
-    document.addEventListener("click", (e) => {
-      const link = e.target.closest("a");
+    document.addEventListener("click", (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      const link = target?.closest("a");
       if (link && this.shouldIntercept(link)) {
         e.preventDefault();
         this.startLoading();
@@ -40,7 +42,7 @@ class LoadingManager<Loading> {
     });
   }
 
-  shouldIntercept(link) {
+  shouldIntercept(link: HTMLAnchorElement) {
     return (
       link.href &&
       !link.target &&
@@ -50,6 +52,7 @@ class LoadingManager<Loading> {
   }
 
   startLoading() {
+    if (!this.loadingBar) return;
     this.loadingBar.classList.remove("hidden");
     this.progress = 10;
     this.updateProgress();
@@ -64,15 +67,18 @@ class LoadingManager<Loading> {
   }
 
   updateProgress() {
+    if (!this.loadingBar) return;
     this.loadingBar.style.width = `${this.progress}%`;
   }
 
   completeLoading() {
-    clearInterval(this.interval);
+    if (!this.loadingBar) return;
+    if (this.interval) clearInterval(this.interval);
     this.progress = 100;
     this.updateProgress();
 
     setTimeout(() => {
+      if (!this.loadingBar) return;
       this.loadingBar.classList.add("hidden");
       this.progress = 0;
       this.updateProgress();
@@ -83,4 +89,25 @@ class LoadingManager<Loading> {
 // Initialisation
 document.addEventListener("DOMContentLoaded", () => {
   new LoadingManager();
+  retç
 });
+*/
+
+import { AppProgressBar as ProgressBar } from "next-nprogress-bar";
+
+interface Props {
+  children?: React.ReactNode;
+}
+const ProgressBarProvider = ({ children }: Props) => (
+  <>
+    {children}
+    <ProgressBar
+      height="5px"
+      color="#3460e6ff"
+      options={{ showSpinner: false }}
+      shallowRouting
+    />
+  </>
+);
+
+export default ProgressBarProvider;

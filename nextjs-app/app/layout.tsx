@@ -4,11 +4,12 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { ClerkProvider } from "@clerk/nextjs";
-
 import localFont from "next/font/local";
-import { ThemeProvider } from "next-themes";
 import AnimateHeaderScroll from "@/components/AnimateHeaderScroll";
 import { Toaster } from "react-hot-toast";
+import ProgressBarProvider from "@/components/ProgresBar";
+import NextTopLoader from "nextjs-toploader";
+import ParticlesBackground from "@/components/ParticlesBackground";
 
 const raleway = localFont({
   src: "./fonts/font-latin.woff2",
@@ -31,7 +32,7 @@ const lato = localFont({
 export const metadata: Metadata = {
   title: {
     default: "Tulos vente produits de qualité à bamako",
-    template: "%s | Tulos",
+    template: "%s",
   },
   keywords: "boutique, ecommerce, produits, qualité , bamako",
   description: "Votre boutique en ligne de confiance ",
@@ -45,20 +46,41 @@ export default function RootLayout({
       <html lang="fr">
         <body
           className={`${raleway.variable} ${lato.variable} ${roboto.variable} antialiased`}>
-          <AnimateHeaderScroll>
-            <Header />
-          </AnimateHeaderScroll>
-          {children}
-          <Footer />
-          <Toaster
-            position="bottom-right"
-            toastOptions={{
-              style: {
-                background: "#000000",
-                color: "#ffffffff",
-              },
-            }}
-          />
+          <ProgressBarProvider>
+            <AnimateHeaderScroll>
+              <Header />
+            </AnimateHeaderScroll>
+            {children}
+            <Footer />
+            <ParticlesBackground />
+            <Toaster
+              position="bottom-right"
+              toastOptions={{
+                style: {
+                  background: "#305dd6ff",
+                  color: "#ffffffff",
+                },
+                duration: 2000,
+                icon: "👏",
+                iconTheme: {
+                  primary: "#000",
+                  secondary: "#fff",
+                },
+
+                // Aria
+                ariaProps: {
+                  role: "status",
+                  "aria-live": "polite",
+                },
+
+                // Additional Configuration
+                removeDelay: 1000,
+
+                // Toaster instance
+                toasterId: "default",
+              }}
+            />
+          </ProgressBarProvider>
         </body>
       </html>
     </ClerkProvider>

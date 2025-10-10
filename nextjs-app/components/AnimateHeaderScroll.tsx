@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useIsMobile } from "@/hooks/use-mobile";
+
 import { cn } from "@/lib/utils";
 
 if (typeof window !== "undefined") {
@@ -15,7 +15,6 @@ interface AnimateHeaderScrollProps {
 }
 
 const AnimateHeaderScroll = ({ children }: AnimateHeaderScrollProps) => {
-  const isMobole = useIsMobile();
   const headerRef = useRef<HTMLDivElement>(null);
   const scrollTimeOutRef = useRef<NodeJS.Timeout | null>(null);
   const isHiddenRef = useRef(false);
@@ -120,7 +119,7 @@ const AnimateHeaderScroll = ({ children }: AnimateHeaderScrollProps) => {
     // Forcer le refresh de ScrollTrigger
     setTimeout(() => {
       ScrollTrigger.refresh();
-    }, 100);
+    }, 200);
 
     window.addEventListener("scroll", handleScroll, { passive: true });
 
@@ -139,7 +138,7 @@ const AnimateHeaderScroll = ({ children }: AnimateHeaderScrollProps) => {
     <div
       ref={headerRef}
       className={cn(
-        " fixed top-0 z-50 left-0 w-full flex items-center bg-transparent backdrop-blur-2xl bg-gradient-to-r from-slate-400/50 to-slate-500/50 h-[4rem] md:h-[4.8rem] border-b border-border",
+        " fixed top-0 z-50 left-0 w-full flex items-center bg-transparent backdrop-blur-xl bg-gradient-to-r from-slate-400/50 to-slate-500/50 h-[4rem] md:h-[4.8rem] border-b border-border",
         showHeader &&
           "!mt-4 !w-[90%] !ml-[5%]  mr-[5%] !rounded-[3rem] !border !shadow-xl !px-1 sm:!px-2 lg:!px-4"
       )}>

@@ -47,7 +47,7 @@ const ProductGrid = () => {
   }, [query, params]);
 
   return (
-    <div className="mt-10 flex flex-col items-center mx-3 md:mx-6 w-full">
+    <div className="mt-10 flex flex-col items-center mx-3 md:mx-6 w-full md:px-4 lg:px-8 xl:px-12">
       <HomeTabbar selectedTab={selectedTab} onTabSelect={setSelectedTap} />
       {loading ? (
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4  mt-10 w-full">

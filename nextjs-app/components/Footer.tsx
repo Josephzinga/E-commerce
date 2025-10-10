@@ -5,11 +5,13 @@ import Logo from "./Logo";
 import SocialMedia from "./SocialMedia";
 import { Input } from "./ui/input";
 import Link from "next/link";
-import getSeverSideProps from "./GetSeverSideProps";
+import { roboto } from "@/app/layout";
+import ParticlesFooterBackground from "./FooterParticlesBackground";
 
 const Footer = () => {
   return (
-    <footer className="bg-white border-t border-t-border font-family-roboto">
+    <footer
+      className={` bg-transparent border-t border-t-border font-[400] z-30 ${roboto.variable}`}>
       <Container className="flex flex-col mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <FooterTop />
         <div className="py-12 grid grid-cols-1 text-center md:grid-cols-2 lg:grid-cols-4 gap-8">

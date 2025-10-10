@@ -10,6 +10,8 @@ import Link from "next/link";
 import { ListOrdered } from "lucide-react";
 
 import { roboto } from "@/app/layout";
+import ShowQuatity from "./ShowQuatity";
+import { getAllCategories } from "@/sanity/helpers/queries";
 
 const Header = async () => {
   let user;
@@ -18,12 +20,12 @@ const Header = async () => {
   } catch (error) {
     console.error("Error fetching user: ", error);
   }
-
+  const categories = await getAllCategories();
   return (
     <header
       className={`h-full w-full flex items-center justify-between ${roboto.className}`}>
       <Container className="flex items-center justify-between gap-4 sm:gap-7 text-shadow-sidebar-foreground w-full">
-        <HeaderMenu />
+        <HeaderMenu categories={categories || []} />
         <div className="w-auto md:w-1/2 flex items-center justify-center gap-2.5">
           <MobileMenu />
           <Logo>tulos</Logo>
@@ -35,10 +37,7 @@ const Header = async () => {
           <ClerkLoaded>
             <SignedIn>
               <Link href={"/orders"} className="group relative">
-                <ListOrdered className="w-5 h-5 group-hover:text-muted-foreground" />
-                <span className="absolute -top-1 -right-1 bg-muted-foreground text-background h-3.5 w-3.5 rounded-full text-xs font-semibold flex items-center justify-center">
-                  0
-                </span>
+                <ShowQuatity />
               </Link>
               <UserButton />
             </SignedIn>

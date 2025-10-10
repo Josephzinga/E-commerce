@@ -21,7 +21,7 @@ const ProductCard = ({ product }: { product: Product }) => {
               width={500}
               height={500}
               priority
-              className={`w-full h-62 md:h-72 max-h-72  object-contain overflow-hidden hoverEffect ${product?.stock === 0 ? "opacity-80" : "group-hover:scale-105"}`}
+              className={`w-full h-55 md:h-65 max-h-65  object-contain overflow-hidden hoverEffect ${product?.stock === 0 ? "opacity-80" : "group-hover:scale-105"}`}
             />
           </Link>
         )}
@@ -34,12 +34,14 @@ const ProductCard = ({ product }: { product: Product }) => {
         )}
       </div>
       <div className="py-1 sm:py-2 lg:py-3 px-2 flex flex-col gap-[3px] sm:gap-1.5 bg-zinc-50 border border-t-0 rounded-tl-none rounded-tr-none ">
-        <h2 className="font-semibold truncate">{product?.name} </h2>
-        <p className="min-h-[40px] line-clamp-2 font-family-lato">
+        <h2 className="font-semibold text-lg md:text-xl truncate">
+          {product?.name}{" "}
+        </h2>
+        <p className="md:min-h-[40px] line-clamp-2 font-family-lato">
           {product?.intro}
         </p>
         <PriceView
-          className="text-lg"
+          className="text-sm md:text-[1rem] xl:text-lg truncate font-mono"
           price={product?.price}
           discount={product?.discount}
         />

@@ -24,7 +24,7 @@ export interface CartState {
 
 const clampToInteger = (n: number) => Math.max(0, Math.floor(n));
 
-export const createCartStore = (options?: {
+const createCartStore = (options?: {
   persistOption?: boolean;
   preLoadedItems?: CartItem[];
 }) => {
@@ -33,23 +33,31 @@ export const createCartStore = (options?: {
     get
   ) => ({
     items: options?.preLoadedItems ?? [],
-
-    addItem: (product: Product, qty = 1) =>
+    // j'ai écirte c'est commentaire pour que tu puiise voir ma comprehention
+    addItem: (
+      product: Product,
+      qty = 1 // addItem prend un produit avec toute ses propiéte et le qunatité qu'on veux ajouter avec 1 par default si la valuer n'est pas donner
+    ) =>
       set((state: CartState) => {
-        const quantityToAdd = clampToInteger(qty);
-        const existing = state.items.find((i) => i.product._id === product._id);
+        // je declare la fonction set qui me donne un état pour stocker le ma valeur sous forme d'un objet
+        const quantityToAdd = clampToInteger(qty); // j'utilise la fontction qui vérifie si le quantité du produit donner n'est pas négative , decimal , etc dans une constate
+        const existing = state.items.find((i) => i.product._id === product._id); // je virifié si le produit existe déjà dans le panier en recherchant si l'id du produit en court correspond à un produit au panier
 
         if (existing) {
+          // si oui le produit existe
           return {
-            items: state.items.map((i) =>
-              i.product._id === product._id
-                ? { ...i, quantity: i.quantity + quantityToAdd }
-                : i
+            items: state.items.map(
+              (
+                i // j'intialise mon items (panier) en mappent l'item dans le état du panier
+              ) =>
+                i.product._id === product._id // je vérifie si les id correponds
+                  ? { ...i, quantity: i.quantity + quantityToAdd } // si oui je renvoie toute les propiéte de cet produit et j'écremente la quantité unitaire en quatité donner qui est 1 par default
+                  : i // si non j'ajoute rien
             ),
           };
         }
         return {
-          items: [...state.items, { product, quantity: quantityToAdd }],
+          items: [...state.items, { product, quantity: quantityToAdd }], //
         };
       }),
 

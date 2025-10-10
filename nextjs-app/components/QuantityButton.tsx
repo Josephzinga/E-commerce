@@ -18,9 +18,15 @@ const QuantityButtons = ({ product, className }: Props) => {
       <Button
         onClick={() => {
           removeItem(product?._id);
-          toast.success(
-            `${product?.name?.substring(0, 12)}... retirer avec succé`
-          );
+          if (itemCount > 1) {
+            toast.success(
+              `${product?.name?.substring(0, 15)}...  retirer avec succé`
+            );
+          } else {
+            toast.success(
+              `${product?.name?.substring(0, 15)}... Supprimer avec succé`
+            );
+          }
         }}
         variant="outline"
         size="icon"
