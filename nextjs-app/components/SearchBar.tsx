@@ -1,7 +1,7 @@
 "use client";
 
 import { Loader2, Search, X } from "lucide-react";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -19,45 +19,40 @@ import { urlFor } from "@/sanity/image";
 import PriceView from "./PriceView";
 import AddToCartButton from "./AddToCartButton";
 import { useDebounce } from "@/hooks/useDebouce";
+import { useQuery } from "@tanstack/react-query";
 
 const SearchBar = () => {
   const [search, setSearch] = useState("");
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
-  const debounceSearch = useDebounce(search, 400);
+  const debounceSearch = useDebounce(search || "", 400);
 
-  const fetchProducts = useCallback(async () => {
-    if (!debounceSearch || debounceSearch.trim().length === 0) {
-      setProducts([]);
-      return;
-    }
-    setLoading(true);
-
+  const fetchProducts = async () => {
+    if (!debounceSearch || debounceSearch.trim().length === 0) return;
+    let products = [];
     try {
       const query = `*[_type == "product" && lower(name) match $searchTerm ] | order(name asc)`;
       const params = {
         searchTerm: `${debounceSearch.toLocaleLowerCase().trim()}*`,
       };
-      const response = await client.fetch(query, params);
-      setProducts(response);
+      products = await client.fetch(query, params);
     } catch (error) {
       console.error("Error fetching products:", error);
-    } finally {
-      setLoading(false);
     }
-  }, [debounceSearch]);
+    return products;
+  };
 
-  useEffect(() => {
-    fetchProducts();
-  }, [debounceSearch, fetchProducts]);
-
+  const { data, isFetching } = useQuery({
+    queryKey: ["serch", debounceSearch],
+    queryFn: () => fetchProducts(),
+    enabled: !!debounceSearch,
+    staleTime: 1000 * 60,
+  });
   return (
     <Dialog
       open={showSearch}
       onOpenChange={(open) => {
         setShowSearch(open);
-        if (!open) setSearch(""); // réinitialiser quand on ferme
+        if (!open) setSearch("s"); // réinitialiser quand on ferme
       }}>
       <DialogTrigger>
         <Search className="w-5 h-5 hover:text-muted-foreground hoverEffect" />
@@ -91,11 +86,11 @@ const SearchBar = () => {
 
             <button
               type="submit"
-              disabled={loading}
+              disabled={isFetching}
               className={`absolute right-0 top-0 w-10 h-full flex items-center justify-center rounded-r-md hover:bg-slate-800 hover:text-slate-100 hoverEffect ${
                 search ? "bg-slate-800 text-slate-100" : "bg-gray-800/10"
               }`}>
-              {loading ? (
+              {isFetching ? (
                 <Loader2 className="w-5 h-5 animate-spin" />
               ) : (
                 <Search className="w-5 h-5" />
@@ -106,13 +101,13 @@ const SearchBar = () => {
 
         <div className="w-full h-full overflow-y-scroll border border-border rounded-md">
           <div>
-            {loading ? (
+            {isFetching ? (
               <p className="flex items-center justify-center px-6 py-10 gap-2 text-center text-violet-500 font-semibold">
                 <Loader2 className="w-5 h-5 animate-spin" /> Recherche en
                 cours...
               </p>
-            ) : products.length ? (
-              products.map((product: Product) => (
+            ) : data ? (
+              data.map((product: Product) => (
                 <div
                   key={product._id}
                   className="bg-white overflow-hidden border-b border-b-border last:border-b-0">
