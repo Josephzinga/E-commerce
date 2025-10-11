@@ -1,6 +1,6 @@
 "use client";
 
-import { getProductBySlug } from "@/sanity/helpers/queries";
+import { getProductBySlug } from "@/sanity/queries/queries";
 import {
   QueryClient,
   QueryClientProvider,

@@ -11,13 +11,14 @@ import ParticlesFooterBackground from "./FooterParticlesBackground";
 const Footer = () => {
   return (
     <footer
-      className={` bg-transparent border-t border-t-border font-[400] z-30 ${roboto.variable}`}>
+      className={`relative bg-transparen border-t border-t-border font-[400] ${roboto.variable}`}>
+      <div className="absolute inset-0 w-full h-full bg-slate-300/50 -z-40 " />
       <Container className="flex flex-col mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <FooterTop />
         <div className="py-12 grid grid-cols-1 text-center md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div className="space-y-4">
             <Logo>Tulos</Logo>
-            <p className="text-gray-600 text-sm text-left">
+            <p className="text-gray-600 text-sm text-left md:text-center">
               La qualité de nos articles et la diversité de nos collections. Du
               look décontracté au style professionnel, vous trouverez toujours
               une pièce qui vous correspond.

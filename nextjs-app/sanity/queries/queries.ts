@@ -30,5 +30,21 @@ export const getAllCategories = async () => {
     return categories?.data || [];
   } catch (error) {
     console.error("Error fetching AllCategories", error);
+    return [];
+  }
+};
+export const getProductsByVariant = async (variant: string) => {
+  const QUERIY_VARIANT = defineQuery(
+    `*[_type == "product" && variant == $variant] | order(name asc)`
+  );
+
+  try {
+    const products = await sanityFetch({
+      query: QUERIY_VARIANT,
+      params: { variant },
+    });
+    return products?.data || [];
+  } catch (error) {
+    console.error("Error fetching Product by variant", error);
   }
 };

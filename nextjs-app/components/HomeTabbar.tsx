@@ -9,7 +9,7 @@ interface Props {
 const HomeTabbar = ({ selectedTab, onTabSelect }: Props) => {
   return (
     <div className="flex items-center justify-center w-full gap-1.5 text-sm font-semibold no-scrollbar overflow-x-scroll md:overflow-x-hidden">
-      <div className="flex items-center gap-1.5">
+      <div className="flex items-center justify-center-safe w-full gap-1.5 px-10 md:px-0 mx-20 md:mx-0">
         {productType?.map((item) => (
           <button
             key={item?.title}
@@ -18,10 +18,10 @@ const HomeTabbar = ({ selectedTab, onTabSelect }: Props) => {
             {item?.title}
           </button>
         ))}
+        <button className="border border-border p-2 rounded-full hover:text-secondary hover:bg-muted-foreground hoverEffect">
+          <Repeat className="w-5 h-5" />
+        </button>
       </div>
-      <button className="border border-border p-2 rounded-full hover:text-secondary hover:bg-muted-foreground hoverEffect">
-        <Repeat className="w-5 h-5" />
-      </button>
     </div>
   );
 };

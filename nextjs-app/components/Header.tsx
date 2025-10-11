@@ -7,11 +7,9 @@ import SearchBar from "./SearchBar";
 import { currentUser } from "@clerk/nextjs/server";
 import { ClerkLoaded, SignedIn, SignInButton, UserButton } from "@clerk/nextjs";
 import Link from "next/link";
-import { ListOrdered } from "lucide-react";
-
 import { roboto } from "@/app/layout";
 import ShowQuatity from "./ShowQuatity";
-import { getAllCategories } from "@/sanity/helpers/queries";
+import { getAllCategories } from "@/sanity/queries/queries";
 
 const Header = async () => {
   let user;

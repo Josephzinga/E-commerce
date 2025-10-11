@@ -15,17 +15,20 @@ interface Props {
 const AddToCartButton = ({ product, className }: Props) => {
   const { addItem, getItemCount } = useCardStore();
   const itemCount = getItemCount(product?._id);
-  const isOutOfStock = product?.stock == 0;
+  const isOutOfStock = product?.stock;
   return (
     <div className="w-full h-12 flex items-end ">
       {itemCount ? (
         <div className="w-full text-sm">
           <div className="flex items-center justify-between">
-            <span className="text-sm text-muted-foreground">Quantity</span>
+            <span className="text-sm text-muted-foreground">Quantité</span>
             <QuantityButtons product={product} />
           </div>
           <div className="flex items-center justify-between border-t pt-1">
-            <span className="text-sm font-semibold">Subtotal</span>
+            <span className="text-sm font-semibold tracking-tight md:tracking-normal">
+              Sous-total
+            </span>
+
             <PriceFormatter
               amount={product?.price ? product?.price * itemCount : 0}
             />
@@ -33,6 +36,7 @@ const AddToCartButton = ({ product, className }: Props) => {
         </div>
       ) : (
         <Button
+          disabled={!isOutOfStock}
           onClick={() => {
             addItem(product);
             toast.success(
@@ -41,9 +45,10 @@ const AddToCartButton = ({ product, className }: Props) => {
           }}
           className={cn(
             "w-full bg-transparent text-muted-foreground shadow-none border border-border font-semibold tracking-wide hover:text-white hoverEffect font-family-roboto text-sm",
+
             className
           )}>
-          Add to cart
+          Ajouter
         </Button>
       )}
     </div>

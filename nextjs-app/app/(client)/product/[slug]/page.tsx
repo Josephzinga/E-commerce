@@ -4,7 +4,7 @@ import ImageView from "@/components/ImageView";
 import PriceView from "@/components/PriceView";
 import ProductCharacteristics from "@/components/ProductCharacteristics";
 import generateMetadataFromLib from "@/lib/generateMetadata";
-import { getProductBySlug } from "@/sanity/helpers/queries";
+import { getProductBySlug } from "@/sanity/queries/queries";
 import {
   BoxIcon,
   FileQuestion,

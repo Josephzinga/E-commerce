@@ -6,10 +6,13 @@ import Footer from "@/components/Footer";
 import { ClerkProvider } from "@clerk/nextjs";
 import localFont from "next/font/local";
 import AnimateHeaderScroll from "@/components/AnimateHeaderScroll";
-import { Toaster } from "react-hot-toast";
 import ProgressBarProvider from "@/components/ProgresBar";
-import NextTopLoader from "nextjs-toploader";
 import ParticlesBackground from "@/components/ParticlesBackground";
+import AppToaster from "@/components/AppToaster";
+import { dehydrate, QueryClient } from "@tanstack/react-query";
+import { productType } from "@/constants/indext";
+import ReactQueryProvider from "./providers/ReactQueryProvider";
+import { getProductsByVariant } from "@/sanity/queries/queries";
 
 const raleway = localFont({
   src: "./fonts/font-latin.woff2",
@@ -38,49 +41,35 @@ export const metadata: Metadata = {
   description: "Votre boutique en ligne de confiance ",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const queryClient = new QueryClient();
+  const defaultTab = productType[0]?.value || "";
+
+  await queryClient.prefetchQuery({
+    queryKey: ["products", defaultTab.toLocaleLowerCase()],
+    queryFn: () => getProductsByVariant(defaultTab),
+  });
+  const dehydrated = dehydrate(queryClient);
   return (
     <ClerkProvider>
       <html lang="fr">
         <body
           className={`${raleway.variable} ${lato.variable} ${roboto.variable} antialiased`}>
           <ProgressBarProvider>
-            <AnimateHeaderScroll>
-              <Header />
-            </AnimateHeaderScroll>
-            {children}
-            <Footer />
-            <ParticlesBackground />
-            <Toaster
-              position="bottom-right"
-              toastOptions={{
-                style: {
-                  background: "#305dd6ff",
-                  color: "#ffffffff",
-                },
-                duration: 2000,
-                icon: "👏",
-                iconTheme: {
-                  primary: "#000",
-                  secondary: "#fff",
-                },
+            <ReactQueryProvider dehydratedState={dehydrated}>
+              <AnimateHeaderScroll>
+                <Header />
+              </AnimateHeaderScroll>
 
-                // Aria
-                ariaProps: {
-                  role: "status",
-                  "aria-live": "polite",
-                },
+              {children}
 
-                // Additional Configuration
-                removeDelay: 1000,
-
-                // Toaster instance
-                toasterId: "default",
-              }}
-            />
+              <Footer />
+            </ReactQueryProvider>
           </ProgressBarProvider>
+          <ParticlesBackground />
+          <AppToaster />
         </body>
       </html>
     </ClerkProvider>

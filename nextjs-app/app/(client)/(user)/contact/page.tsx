@@ -27,9 +27,11 @@ const ContactPage = () => {
         répondre rapidement.
       </p>
 
-      <form className="space-y-4 w-full max-w-xl lg:max-w-3xl text-lg md:text-lg">
+      <form className="space-y-4 w-full max-w-xl lg:max-w-3xl text-lg md:text-lg  bg-slate-500/50 p-10 rounded-2xl">
         <div className="space-y-1.5">
-          <Label htmlFor="name">Nom</Label>
+          <Label htmlFor="name" className="ml-2">
+            Nom
+          </Label>
           <Input
             type="text"
             autoComplete="name"
@@ -40,7 +42,9 @@ const ContactPage = () => {
           />
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="email">Email</Label>
+          <Label htmlFor="email" className="ml-2">
+            Email
+          </Label>
           <Input
             type="email"
             autoComplete="email"
@@ -51,7 +55,9 @@ const ContactPage = () => {
           />
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="message">Message</Label>
+          <Label htmlFor="message" className="ml-2">
+            Message
+          </Label>
           <Textarea
             name="message"
             id="message"
@@ -60,11 +66,13 @@ const ContactPage = () => {
             required
           />
         </div>
-        <button
-          type="submit"
-          className="bg-gray-700 text-white px-6 py-3 rounded-md text-sm font-semibold hover:bg-gray-900 hoverEffect">
-          Envoyer votre message
-        </button>
+        <div className="w-full flex justify-center">
+          <button
+            type="submit"
+            className="bg-gray-700 text-white px-6 py-3 rounded-md text-sm font-semibold hover:bg-gray-900 hoverEffect ">
+            Envoyer votre message
+          </button>
+        </div>
       </form>
 
       <div className="grid md:grid-cols-2 gap-8 mt-4 md:mt-8">

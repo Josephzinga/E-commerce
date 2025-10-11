@@ -2,12 +2,12 @@
 
 const ProductLoading = () => {
   return (
-    <div className="group text-sm rounded-lg overflow-hidden shadow-md w-69">
-      <div className="w-full h-72 bg-gradient-to-tl from-zinc-300 via-gray-300 to-zinc-300 animate-pulse" />
+    <div className="group text-sm rounded-lg overflow-hidden shadow-md w-43 2xs:w-46 xs:w-50 sm:w-57 md:w-full">
+      <div className="h-45 xs:h-50  sm:h-65  md:h-65 max-h-65 w-full bg-gradient-to-tl from-zinc-300 via-gray-300 to-zinc-300 animate-pulse" />
       <div className="py-3 px-2 flex flex-col gap-1.5 bg-zinc-50 border border-t-0 rounded-tl-none rounded-tr-none">
         <div className="h-4 w-32 bg-gray-300 animate-pulse rounded-md" />
-        <div className="h-3 w-full bg-gray-200 animate-pulse rounded-md" />
-        <div className="h-3 w-2/3 bg-gray-200 animate-pulse rounded-md" />
+        <div className="h-3 w-[90%] bg-gray-200 animate-pulse rounded-md" />
+        <div className="h-3 w-4/6 bg-gray-200 animate-pulse rounded-md" />
         <div className="h-5 w-20 bg-gray-300 animate-pulse rounded-md mt-2" />
         <div className="h-9 w-full bg-gray-400 animate-pulse rounded-md mt-2" />
       </div>
