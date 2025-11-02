@@ -52,7 +52,7 @@ const SearchBar = () => {
       open={showSearch}
       onOpenChange={(open) => {
         setShowSearch(open);
-        if (!open) setSearch("s"); // réinitialiser quand on ferme
+        if (!open) setSearch("");
       }}>
       <DialogTrigger>
         <Search className="w-5 h-5 hover:text-muted-foreground hoverEffect" />

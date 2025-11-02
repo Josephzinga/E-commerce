@@ -9,13 +9,14 @@ const CategoryPage = async ({
   params: Promise<{ slug: string }>;
 }) => {
   const { slug } = await params;
+
   const categories = await getAllCategories();
   return (
     <Container className="mt-[5rem] py-10 flex flex-col">
       <Title className="text-xl">
-        Produits par catégorie{" "}
+        Produits par catégorie
         <span className="font-bold text-gray-600 capitalize tracking-wide">
-          {slug && slug}{" "}
+          {slug && slug}
         </span>
       </Title>
       <CategoryProducts categories={categories || []} slug={slug} />

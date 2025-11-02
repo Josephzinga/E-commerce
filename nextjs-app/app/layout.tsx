@@ -45,6 +45,7 @@ export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const queryClient = new QueryClient();
+
   const defaultTab = productType[0]?.value || "";
 
   await queryClient.prefetchQuery({

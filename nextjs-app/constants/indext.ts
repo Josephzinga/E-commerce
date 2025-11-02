@@ -8,6 +8,8 @@ export const headerData = [
   // { title: "Gift", href: "/gift" },
 ];
 
+export const categoryFrench = ["Homme", "Recommandé", "Femme"];
+
 export const productType = [
   { title: "Tshirt", value: "tshirt" },
   { title: "Jacket", value: "jacket" },

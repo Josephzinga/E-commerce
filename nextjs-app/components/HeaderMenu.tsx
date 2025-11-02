@@ -1,12 +1,13 @@
 "use client";
 
+import { categoryFrench } from "@/constants/indext";
 import { CATEGORIES_QUERYResult } from "@/sanity.types";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const HeaderMenu = ({ categories }: { categories: CATEGORIES_QUERYResult }) => {
   const pathname = usePathname();
-  const categoryFrench = ["Home", "Recommandé", "Femme"];
+
   return (
     <div className="hidden md:inline-flex w-1/3 items-center gap-2.5 lg:gap-5 text-lg capitalize font-semibold ">
       <Link
